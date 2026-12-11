@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentManager;
 
 import ru.gs8club.goosebuddy.fragments.AutomationFragment;
 import ru.gs8club.goosebuddy.fragments.HVACFragment;
+import ru.gs8club.goosebuddy.fragments.StatisticsFragment;
 import ru.gs8club.goosebuddy.fragments.SystemFragment;
 import ru.gs8club.goosebuddy.preference.Preference_Main;
 
@@ -19,14 +20,17 @@ public class SettingsActivity extends BaseActivity implements View.OnClickListen
     private static final int TAB_ACHELPERS = 0;
     private static final int TAB_AUTOMATION = 1;
     private static final int TAB_SYSTEM = 2;
+    private static final int TAB_STATISTICS = 3;
     private static final String TAG_ACHELPERS = "achelpers";
     private static final String TAG_AUTOMATION = "automation";
     private static final String TAG_SYSTEM = "system";
+    private static final String TAG_STATISTICS = "statistics";
     private RelativeLayout mCheckTab;
     private int mTabId;
     private RelativeLayout tabAutomation;
     private RelativeLayout tabACHelpers;
     private RelativeLayout tabSystem;
+    private RelativeLayout tabStatistics;
 
     private static Preference_Main preference;
 
@@ -66,6 +70,15 @@ public class SettingsActivity extends BaseActivity implements View.OnClickListen
                     mTabId = TAB_SYSTEM;
                 }
             }
+        else if (view0.getId() == R.id.tabStatistics)  {
+                if(mCheckTab != tabStatistics) {
+                    showTabFragment(TAB_STATISTICS);
+                    mCheckTab.setSelected(false);
+                    tabStatistics.setSelected(true);
+                    mCheckTab = tabStatistics;
+                    mTabId = TAB_STATISTICS;
+                }
+            }
         else {
             Log.e(TAG, "Unknow tab click");
             return;
@@ -87,6 +100,9 @@ public class SettingsActivity extends BaseActivity implements View.OnClickListen
 
         tabSystem = findViewById(R.id.tabSystem);
         tabSystem.setOnClickListener(this);
+
+        tabStatistics = findViewById(R.id.tabStatistics);
+        tabStatistics.setOnClickListener(this);
 
         preference = Preference_Main.getInstance(this);
 
@@ -127,6 +143,11 @@ public class SettingsActivity extends BaseActivity implements View.OnClickListen
                 mTabId = TAB_SYSTEM;
                 break;
             }
+            case TAB_STATISTICS: {
+                relativeLayout0 = tabStatistics;
+                mTabId = TAB_STATISTICS;
+                break;
+            }
             default: {
                 relativeLayout0 = tabACHelpers;
                 mTabId = TAB_ACHELPERS;
@@ -157,6 +178,11 @@ public class SettingsActivity extends BaseActivity implements View.OnClickListen
             case TAB_SYSTEM: {
                 fragmentToShow = SystemFragment.getInstance();
                 s = TAG_SYSTEM;
+                break;
+            }
+            case TAB_STATISTICS: {
+                fragmentToShow = StatisticsFragment.getInstance();
+                s = TAG_STATISTICS;
                 break;
             }
             default: {

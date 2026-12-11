@@ -10,6 +10,7 @@ constraintlayout = "2.1.4"
 navigationFragment = "2.6.0"
 navigationUi = "2.6.0"
 preferenceroom = "1.2.2"
+mpandroidchart = "v3.2.0"
 
 [libraries]
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
@@ -23,6 +24,7 @@ navigation-fragment = { group = "androidx.navigation", name = "navigation-fragme
 navigation-ui = { group = "androidx.navigation", name = "navigation-ui", version.ref = "navigationUi" }
 preferenceroom = { module = "com.github.skydoves:preferenceroom", version.ref = "preferenceroom" }
 preferenceroom-processor = { module = "com.github.skydoves:preferenceroom-processor", version.ref = "preferenceroom" }
+mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "mpandroidchart" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

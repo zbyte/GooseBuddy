@@ -26,6 +26,8 @@ public class HVACFragment extends BaseFragment {
     private ItemOptionDescribeView optionWindSpeed;
     private ItemSwitchDescribeView defrostAutoSwitchOffSwitch;
     private ItemSeekBarNumIconView defrostAutoSwitchOffTime;
+
+    private ItemSwitchDescribeView rearDefrostSwitchOn;
     private ItemSwitchDescribeView steeringWheelSwitchOff;
     private ItemSeekBarNumIconView steeringWheelSwitchOffTime;
     private ItemSwitchDescribeView seatHeatingSwitchOff;
@@ -76,6 +78,11 @@ public class HVACFragment extends BaseFragment {
               }
           }
         );
+
+        rearDefrostSwitchOn = view0.findViewById(R.id.rear_defrost_switchon_with_front_enabled);
+        rearDefrostSwitchOn.setOnSwitchListener(z -> {
+            preference.putRearDefrostSwitchonWithFront(z);
+        });
 
         steeringWheelSwitchOff = view0.findViewById(R.id.steering_wheel_heating_auto_off_switch);
         steeringWheelSwitchOff.setOnSwitchListener(z -> {
@@ -149,6 +156,8 @@ public class HVACFragment extends BaseFragment {
         defrostAutoSwitchOffTime.setProgress(defrostSwitchOffTime);
         defrostAutoSwitchOffTime.setContentString(String.valueOf(defrostSwitchOffTime));
         defrostAutoSwitchOffTime.setVisibility(defrostSwitchOff?View.VISIBLE:View.GONE);
+
+        rearDefrostSwitchOn.setChecked(preference.getRearDefrostSwitchonWithFront());
 
         boolean steeringWheelSwitchOffEnabled = preference.getSteeringWheelSwitchoff();
         steeringWheelSwitchOff.setChecked(steeringWheelSwitchOffEnabled);

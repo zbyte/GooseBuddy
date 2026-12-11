@@ -9,6 +9,7 @@
 
             <com.yftech.settings.widget.ItemSwitchDescribeView android:id="@+id/hvac_defrost_auto_switchoff_enabled" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" app:titleString="@string/hvac_defrost_auto_switchoff_enabled" app:descString="@string/hvac_defrost_auto_switchoff_descr"/>
             <com.yftech.settings.widget.ItemSeekBarNumIconView android:id="@+id/hvac_defrost_auto_switchoff_time" android:layout_width="match_parent" android:layout_height="wrap_content" app:contentVisible="true" app:titleString="@string/hvac_defrost_auto_switchoff_time"/>
+            <com.yftech.settings.widget.ItemSwitchDescribeView android:id="@+id/rear_defrost_switchon_with_front_enabled" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" app:titleString="@string/rear_defrost_switchon_with_front_enabled" app:descString="@string/rear_defrost_switchon_with_front_enabled_descr"/>
         </LinearLayout>
 
         <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">

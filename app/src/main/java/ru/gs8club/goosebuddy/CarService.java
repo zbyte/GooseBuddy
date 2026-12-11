@@ -7,6 +7,7 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.util.Log;
 import androidx.core.app.NotificationCompat;
 
@@ -32,6 +33,8 @@ import java.util.concurrent.TimeUnit;
 import ru.gs8club.goosebuddy.preference.Preference_HVAC;
 import ru.gs8club.goosebuddy.preference.Preference_HeatScenarios;
 import ru.gs8club.goosebuddy.preference.Preference_Main;
+import ru.gs8club.goosebuddy.telemetry.TelemetrySample;
+import ru.gs8club.goosebuddy.telemetry.TelemetryStore;
 
 public class CarService extends Service {
     private static final String TAG = "GooseCarService";
@@ -67,10 +70,13 @@ public class CarService extends Service {
 
     private long lastStartTimestamp = 0;
 
+    private long lastTelemetryErrorLog = 0;
+
     @Override
     public void onCreate() {
         super.onCreate();
         scheduler = Executors.newScheduledThreadPool(10);
+        scheduler.scheduleWithFixedDelay(this::sampleTelemetry, 1, 1, TimeUnit.SECONDS);
         startInForeground();
         preferenceMain = Preference_Main.getInstance(this);
         preferenceHvac = Preference_HVAC.getInstance(this);
@@ -101,6 +107,13 @@ public class CarService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        Log.d(TAG, "receive onStartCommand sleep, before continue");
+        try {
+            Thread.sleep(3000L);
+        } catch (InterruptedException e) {
+            Log.e(TAG, e.toString());
+        }
+
         mCarInfoListener = new CarInfoManager.CarInfoListener() {
             @Override
             public void onTemperatureOfIntakeAirChanged(float value) {
@@ -195,6 +208,11 @@ public class CarService extends Service {
                     if (decreaseSpeedEnabledInSettings) {
                         stateWindSpeedWasChanged = false;
                         frontDefrostEnabledTime = System.currentTimeMillis();
+                    }
+
+                    if (preferenceHvac.getRearDefrostSwitchonWithFront() && !(AirConditionManager.get().isRearDefrostEnabled())) {
+                        AirConditionManager.get().performRearDefrostButtonClick();
+                        Log.d(TAG, "Rear defrost switched on with front");
                     }
 
                     if (preferenceHvac.getDefrostSwitchoff()) {
@@ -430,6 +448,62 @@ public class CarService extends Service {
         }
 
         return 0.0;
+    }
+
+    /**
+     * Раз в секунду складывает телеметрию в общий буфер. Значения, которые
+     * ещё не пришли по CAN или выглядят некорректно, пропускаются.
+     */
+    private void sampleTelemetry() {
+        try {
+            CarInfoManager info = CarInfoManager.get();
+
+            float rpm = info.getEngineSpeed();
+            float speed = info.getVehicleSpeed();
+            float voltage = info.getBatteryVoltage();
+            float coolant = info.getTemperatureOfEngineWater();
+
+            if (!isFinite(rpm) || !isFinite(speed) || !isFinite(voltage) || !isFinite(coolant)) {
+                return;
+            }
+            if (rpm < 0f || rpm > 12000f) {
+                return;
+            }
+            if (speed < 0f || speed > 400f) {
+                return;
+            }
+            if (voltage < 6f || voltage > 20f) {
+                return;
+            }
+            if (coolant < -40f || coolant > 150f) {
+                return;
+            }
+
+            float ambient = 0f;
+            try {
+                ambient = AirConditionManager.get().getEnvironmentTemperature();
+                if (!isFinite(ambient) || ambient < -60f || ambient > 100f) {
+                    ambient = 0f;
+                }
+            } catch (Exception ignored) {
+                // Температура окружающей среды не критична для остальных графиков.
+            }
+
+            TelemetryStore.get().add(new TelemetrySample(
+                    SystemClock.elapsedRealtime(),
+                    System.currentTimeMillis(),
+                    rpm, speed, voltage, coolant, ambient));
+        } catch (Exception e) {
+            long now = SystemClock.elapsedRealtime();
+            if (now - lastTelemetryErrorLog > 60000L) {
+                lastTelemetryErrorLog = now;
+                Log.w(TAG, "Telemetry sample failed", e);
+            }
+        }
+    }
+
+    private boolean isFinite(float value) {
+        return !Float.isNaN(value) && !Float.isInfinite(value);
     }
 
     @Override

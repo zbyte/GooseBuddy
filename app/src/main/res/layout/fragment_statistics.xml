@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color"
+    android:orientation="vertical"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="8dp">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:drawableStart="@drawable/ic_tab_statistics"
+        android:text="@string/stat_title"
+        style="@style/TitleTextStyleNew" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_stat_card"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sourcehan-sans-medium"
+                android:text="@string/stat_chart_title"
+                android:textColor="@color/white"
+                android:textSize="22sp" />
+
+            <com.yftech.settings.widget.SwitchMultiButton
+                android:id="@+id/stat_range_selector"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                app:backgroundColor="#ff2a2a2a"
+                app:maxTabWidth="250dp"
+                app:paddingText="14dp"
+                app:selectedColor="@color/stat_accent"
+                app:selectedTextColor="@color/white"
+                app:selectedTypeface="sourcehan-sans-medium"
+                app:strokeRadius="18dp"
+                app:switchTabs="@array/stat_time_ranges"
+                app:textSize="16sp"
+                app:unselectedTextColor="@color/stat_text_secondary"
+                app:unselectedTypeface="sourcehan-sans" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/stat_metric_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/stat_chip_rpm"
+                style="@style/StatChipStyle"
+                android:text="@string/stat_metric_rpm_short" />
+
+            <TextView
+                android:id="@+id/stat_chip_speed"
+                style="@style/StatChipStyle"
+                android:text="@string/stat_metric_speed_short" />
+
+            <TextView
+                android:id="@+id/stat_chip_voltage"
+                style="@style/StatChipStyle"
+                android:text="@string/stat_metric_voltage_short" />
+
+            <TextView
+                android:id="@+id/stat_chip_coolant"
+                style="@style/StatChipStyle"
+                android:text="@string/stat_metric_coolant_short" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/stat_legend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/stat_selection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/stat_scale_abs"
+            android:textColor="@color/stat_text_secondary"
+            android:textSize="14sp" />
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/stat_chart"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+</LinearLayout>

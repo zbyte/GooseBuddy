@@ -12,6 +12,8 @@ public class Hvac {
 
     @KeyName("defrostTime") protected final int defrostTime = 5;
 
+    @KeyName("rearDefrostSwitchonWithFront") protected final boolean rearDefrostSync = true;
+
     @KeyName("steeringWheelSwitchoff") protected final boolean steeringWheelSwitchoff = true;
 
     @KeyName("steeringWheelTime") protected final int steeringWheelTime = 5;

@@ -84,6 +84,7 @@ dependencies {
     implementation libs.navigation.ui
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation libs.preferenceroom
+    implementation libs.mpandroidchart
     implementation libs.annotation
     annotationProcessor libs.preferenceroom.processor
 

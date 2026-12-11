@@ -19,8 +19,10 @@
     <string name="seat_heating_auto_off_option">Auto switch-off of seat heating</string>
     <string name="seat_heating_auto_off_descr">Switch off seat heating after the specified number of minutes</string>
     <string name="seat_heating_auto_off_time">Switch-off time</string>
+    <string name="rear_defrost_switchon_with_front_enabled">Switch-on rear defrost with front</string>
     <string name="hvac_defrost_auto_switchoff_enabled">Auto switch-off</string>
     <string name="hvac_defrost_auto_switchoff_descr">Switch off front windshield heating after the specified number of minutes</string>
+    <string name="rear_defrost_switchon_with_front_enabled_descr">Switch on rear windshield heating when front defrost switched on</string>
     <string name="hvac_defrost_auto_switchoff_time">Switch-off time</string>
     <string name="under_construction">Under construction</string>
     <string name="front_defrost_turn_on">Turn on front defrost</string>
@@ -40,4 +42,30 @@
     <string name="auto_heating_head">Auto scenarios</string>
     <string name="auto_heating_min_temperature_descr">If the temperature is below the specified value, the heating scenario is launched</string>
     <string name="auto_heating_delay_descr">If less than the specified time has passed since the previous launch, the heating scenario will not be launched.</string>
+
+    <string name="tab_statistics">Statistics</string>
+    <string name="stat_title">Statistics</string>
+    <string name="stat_metric_rpm">Engine speed</string>
+    <string name="stat_metric_speed">Speed</string>
+    <string name="stat_metric_voltage">Battery</string>
+    <string name="stat_metric_coolant">Coolant</string>
+    <string name="stat_metric_rpm_short">RPM</string>
+    <string name="stat_metric_speed_short">Speed</string>
+    <string name="stat_metric_voltage_short">Voltage</string>
+    <string name="stat_metric_coolant_short">Coolant</string>
+    <string name="stat_unit_rpm">rpm</string>
+    <string name="stat_unit_speed">km/h</string>
+    <string name="stat_unit_voltage">V</string>
+    <string name="stat_unit_coolant">°C</string>
+    <string name="stat_chart_title">Dynamics</string>
+    <string name="stat_no_data">Waiting for data…</string>
+    <string name="stat_placeholder">—</string>
+    <string name="stat_selection_series_format">%1$s  ·  %2$s  ·  %3$s %4$s</string>
+    <string name="stat_legend_format">● %1$s %2$s %3$s</string>
+    <string name="stat_scale_single">Absolute scale  ·  tap the chart</string>
+    <string name="stat_scale_abs">Absolute scales  ·  tap the chart</string>
+    <string name="stat_scale_norm">Normalized scales  ·  tap the chart</string>
+    <string name="stat_range_1m">1 min</string>
+    <string name="stat_range_5m">5 min</string>
+    <string name="stat_range_15m">15 min</string>
 </resources>

@@ -19,4 +19,14 @@
     <color name="title_text_color">#ffffff</color>
     <color name="button_text_color">#b3ffffff</color>
 
+    <color name="stat_accent">#ffe36c1c</color>
+    <color name="stat_speed">#ff35c4e8</color>
+    <color name="stat_voltage">#ff57d68d</color>
+    <color name="stat_coolant">#ffff5f56</color>
+    <color name="stat_text_secondary">#b3ffffff</color>
+    <color name="stat_grid">#1affffff</color>
+    <color name="stat_card_start">#ff1a1a1a</color>
+    <color name="stat_card_end">#ff0d0d0d</color>
+    <color name="stat_card_stroke">#26ffffff</color>
+
 </resources>

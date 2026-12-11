@@ -41,4 +41,30 @@
     <string name="auto_heating_head">Автосценарии</string>
     <string name="auto_heating_min_temperature_descr">Если температура ниже указанной, сценарий обогрева запускается</string>
     <string name="auto_heating_delay_descr">Если с момента предыдущего запуска прошло меньше указанного времени, сценарий обогрева не будет запущен.</string>
+
+    <string name="tab_statistics">Статистика</string>
+    <string name="stat_title">Статистика</string>
+    <string name="stat_metric_rpm">Обороты</string>
+    <string name="stat_metric_speed">Скорость</string>
+    <string name="stat_metric_voltage">Напряжение</string>
+    <string name="stat_metric_coolant">Температура ОЖ</string>
+    <string name="stat_metric_rpm_short">Обороты</string>
+    <string name="stat_metric_speed_short">Скорость</string>
+    <string name="stat_metric_voltage_short">Напряжение</string>
+    <string name="stat_metric_coolant_short">ОЖ</string>
+    <string name="stat_unit_rpm">об/мин</string>
+    <string name="stat_unit_speed">км/ч</string>
+    <string name="stat_unit_voltage">В</string>
+    <string name="stat_unit_coolant">°C</string>
+    <string name="stat_chart_title">Динамика</string>
+    <string name="stat_no_data">Ожидание данных…</string>
+    <string name="stat_placeholder">—</string>
+    <string name="stat_selection_series_format">%1$s  ·  %2$s  ·  %3$s %4$s</string>
+    <string name="stat_legend_format">● %1$s %2$s %3$s</string>
+    <string name="stat_scale_single">Абсолютная шкала  ·  нажмите на график</string>
+    <string name="stat_scale_abs">Абсолютные шкалы  ·  нажмите на график</string>
+    <string name="stat_scale_norm">Нормированные шкалы  ·  нажмите на график</string>
+    <string name="stat_range_1m">1 мин</string>
+    <string name="stat_range_5m">5 мин</string>
+    <string name="stat_range_15m">15 мин</string>
 </resources>

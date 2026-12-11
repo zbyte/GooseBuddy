@@ -46,7 +46,7 @@
 
                 <RelativeLayout
                     android:id="@+id/tabSystem"
-                    style="@style/TabLayoutBottomStyle"
+                    style="@style/TabLayoutStyle"
                     android:layout_marginBottom="20dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -61,6 +61,27 @@
                         android:layout_width="wrap_content"
                         android:layout_toEndOf="@+id/ivSystem"
                         android:text="@string/tab_title_system" />
+                    <View style="@style/TabLineStyle" android:layout_width="10dp"  android:layout_height="match_parent"/>
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/tabStatistics"
+                    style="@style/TabLayoutBottomStyle"
+                    android:layout_marginBottom="20dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/ivStatistics"
+                        style="@style/TabIconStyle"
+                        android:contentDescription="@string/tab_statistics"
+                        android:src="@drawable/ic_tab_statistics" />
+
+                    <TextView
+                        style="@style/TabTextStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_toEndOf="@+id/ivStatistics"
+                        android:text="@string/tab_statistics" />
                     <View style="@style/TabLineStyle" android:layout_width="10dp"  android:layout_height="match_parent"/>
                 </RelativeLayout>
             </LinearLayout>
